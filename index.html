@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jujhar Singh | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #050816;
+      color: #e4e4e7;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Layout */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(5, 8, 22, 0.8);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      opacity: 0.75;
+    }
+
+    nav a:hover {
+      opacity: 1;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #a1a1aa;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Hero */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #22d3ee, #a855f7, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text {
+      color: #d4d4d8;
+      margin-bottom: 1.5rem;
+      max-width: 30rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary, .btn-outline {
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22d3ee, #a855f7);
+      color: white;
+    }
+
+    .btn-outline {
+      border-color: rgba(148, 163, 184, 0.6);
+      background: transparent;
+      color: #e5e7eb;
+    }
+
+    .hero-card {
+      border-radius: 1.5rem;
+      padding: 1.75rem;
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.2), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(168,85,247,0.25), transparent 55%),
+                  rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.35);
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.9);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      color: #c4b5fd;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-meta span {
+      color: #a5b4fc;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 2rem;
+    }
+
+    .about-text {
+      color: #d4d4d8;
+      font-size: 0.95rem;
+    }
+
+    .about-text p + p {
+      margin-top: 0.75rem;
+    }
+
+    .info-list {
+      margin-top: 1.25rem;
+      font-size: 0.9rem;
+      color: #a1a1aa;
+    }
+
+    .info-list dt {
+      font-weight: 600;
+      color: #e4e4e7;
+    }
+
+    .info-list dd {
+      margin: 0 0 0.5rem;
+    }
+
+    /* Skills */
+
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.8rem;
+      color: #e4e4e7;
+      background: rgba(15,23,42,0.9);
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      border-radius: 1.2rem;
+      padding: 1.25rem;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 200px;
+    }
+
+    .project-title {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: #a1a1aa;
+      margin-bottom: 0.8rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      color: #a5b4fc;
+    }
+
+    .project-footer {
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #a1a1aa;
+    }
+
+    .project-links a {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .project-links a + a {
+      margin-left: 0.6rem;
+    }
+
+    /* Contact */
+
+    .contact-box {
+      max-width: 420px;
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.4);
+      font-size: 0.9rem;
+      color: #d4d4d8;
+    }
+
+    .contact-row {
+      margin-top: 0.75rem;
+    }
+
+    .contact-row span {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      margin-bottom: 0.15rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #6b7280;
+      padding: 1.5rem 0 0.75rem;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero,
+      .about-grid,
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        display: none;
+      }
+
+      main {
+        padding-inline: 1rem;
+      }
+
+      section {
+        padding-block: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">JUJHAR SINGH</div>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div>
+        <p class="section-subtitle">Software Engineer · Data Analytics</p>
+        <h1 class="hero-title">
+          Hi, I'm <span>Jujhar</span>.<br />
+          I build useful, clean software.
+        </h1>
+        <p class="hero-text">
+          I'm a Software Engineering student at UTS in Sydney, focusing on web apps,
+          data analytics, and practical solutions that help real businesses.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn-primary">View my projects →</a>
+          <a href="mailto:chahaljujharsingh55@gmail.com" class="btn-outline">Contact me</a>
+          <a href="JUJHAR_SINGH_CHAHAL_Internship_CV12.pdf" download class="btn-outline">
+    Download CV
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-chip">📍 Sydney, Australia</div>
+        <div class="hero-meta">Current focus: <span>Core CS, Web Dev, Data Analytics</span></div>
+        <div class="hero-meta">Available for: <span>Internships · Part-time dev roles</span></div>
+        <p style="font-size: 0.85rem; color: #e5e7eb; margin-top: 0.6rem;">
+          I enjoy turning ideas into working products – from browser games to full-stack
+          e-commerce systems and analytics tools for small businesses.
+        </p>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <p class="section-subtitle">About</p>
+      <h2>Who I am</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a Bachelor of Engineering (Honours) Software Engineering student at the
+            University of Technology Sydney.
+          </p>
+          <p>
+            I like building things that are actually used in real life – internal tools,
+            dashboards, small business systems, and websites that feel fast and simple.
+          </p>
+          <p>
+            Outside of uni, I keep improving my fundamentals: data structures and algorithms,
+            object-oriented design, operating systems, and cybersecurity basics.
+          </p>
+        </div>
+        <dl class="info-list">
+          <dt>Location</dt>
+          <dd>Sydney, Australia</dd>
+          <dt>Degree</dt>
+          <dd>Bachelor of Engineering (Honours) – Software Engineering, UTS</dd>
+          <dt>Sub-major</dt>
+          <dd>Data Analytics</dd>
+          <dt>Interests</dt>
+          <dd>Web development, data, AI tools for small businesses, system design</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <p class="section-subtitle">Skills</p>
+      <h2>Tech stack</h2>
+      <div style="margin-bottom: 1rem; color: #a1a1aa; font-size: 0.9rem;">
+        Always growing – these are the technologies I’m most comfortable with right now.
+      </div>
+
+      <h3 style="font-size: 0.95rem; margin-bottom: 0.4rem;">Languages</h3>
+      <div class="tag-grid" style="margin-bottom: 1rem;">
+        <span class="tag">Java</span>
+        <span class="tag">Python</span>
+        <span class="tag">JavaScript / TypeScript</span>
+        <span class="tag">SQL</span>
+      </div>
+
+      <h3 style="font-size: 0.95rem; margin-bottom: 0.4rem;">Web & Tools</h3>
+      <div class="tag-grid" style="margin-bottom: 1rem;">
+        <span class="tag">HTML & CSS</span>
+        <span class="tag">React / Next.js</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">Git & GitHub</span>
+      </div>
+
+      <h3 style="font-size: 0.95rem; margin-bottom: 0.4rem;">Data & Analytics</h3>
+      <div class="tag-grid">
+        <span class="tag">Pandas / NumPy</span>
+        <span class="tag">Data visualisation</span>
+        <span class="tag">Basic ML concepts</span>
+        <span class="tag">KNIME</span>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <p class="section-subtitle">Projects</p>
+      <h2>Things I've built</h2>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div>
+            <h3 class="project-title">Arcade 1v1 Fighter</h3>
+            <p class="project-desc">
+              A browser-based 2D fighting game built with vanilla JavaScript and HTML5 Canvas.
+              Features 12 playable characters, AI difficulty levels, and custom combat physics.
+            </p>
+            <div class="project-tags">
+              <span>JavaScript</span><span>HTML5</span><span>Canvas API</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/Jujhar1515/1v1-fighter" target="_blank">GitHub →</a>
+            </div>
+            <span>Personal project</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div>
+            <h3 class="project-title">E-Commerce Website (Full-Stack)</h3>
+            <p class="project-desc">
+              A full-stack e-commerce system with authentication, product catalogue,
+              shopping cart, and admin management, built using a separate frontend and backend.
+            </p>
+            <div class="project-tags">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              <span>Node.js</span><span>Express</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/Jujhar1515/ecommerce-frontend" target="_blank">Frontend GitHub →</a>
+              <a href="https://github.com/Jujhar1515/ecommerce-backend" target="_blank">Backend GitHub →</a>
+            </div>
+            <span>UTS project</span>
+          </div>
+        </article>
+
+        <!-- Project 3 (link to more) -->
+        <article class="project-card">
+          <div>
+            <h3 class="project-title">More projects on GitHub</h3>
+            <p class="project-desc">
+              I regularly push new experiments and learning projects – from data analytics
+              exercises to small tools and prototypes.
+            </p>
+            <div class="project-tags">
+              <span>Practice</span><span>Learning</span><span>Side projects</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/Jujhar1515" target="_blank">Browse GitHub →</a>
+            </div>
+            <span>Ongoing</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <p class="section-subtitle">Contact</p>
+      <h2>Let’s connect</h2>
+      <p style="color:#a1a1aa; font-size:0.9rem; margin-bottom:1rem;">
+        If you’d like to talk about internships, part-time roles, or projects, feel free to reach out.
+      </p>
+
+      <div class="contact-box">
+        <div class="contact-row">
+          <span>Email</span>
+          <a href="mailto:chahaljujharsingh55@gmail.com">chahaljujharsingh55@gmail.com</a>
+        </div>
+        <div class="contact-row">
+          <span>GitHub</span>
+          <a href="https://github.com/Jujhar1515" target="_blank">
+            github.com/Jujhar1515
+          </a>
+        </div>
+        <div class="contact-row">
+          <span>LinkedIn</span>
+          <a href="https://linkedin.com/in/jujhar-singh-chahal-8089a7262" target="_blank">
+            linkedin.com/in/jujhar-singh-chahal-8089a7262
+          </a>
+        </div>
+        <div class="contact-row">
+  <span>Resume</span>
+  <a href="JUJHAR_SINGH_CHAHAL_Internship_CV12.pdf" download>
+    Download my CV (PDF)
+  </a>
+</div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Jujhar Singh. Built by hand with HTML &amp; CSS.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
